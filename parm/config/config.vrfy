@@ -252,7 +252,7 @@ g2o1_prepbufr_data_run_hpss=NO
 #####    g2o2_[type]_grid:             NCEP grid verification was done on
 #####    g2o2_[type]_stats_list:       list of stats to create plots for, options below
 #####                                  [upper_air]: me rmse fbar_obar
-#####                                  [conus_sfc]: me rmse fbar_obar
+#####                                  [conus_sfc]: me rmse fbar_obar csi fbias
 #####                                  [polar_sfc]: me rmse fbar_obar
 #####                                  me - Bias (Mean Error)
 #####                                  rmse - Root Mean Square Error
@@ -280,7 +280,7 @@ g2o2_conus_sfc_fhr_min=00
 g2o2_conus_sfc_fhr_max=168
 g2o2_conus_sfc_event_eq=NO
 g2o2_conus_sfc_grid=G104
-g2o2_conus_sfc_stats_list=me rmse fbar_obar
+g2o2_conus_sfc_stats_list=me rmse fbar_obar csi fbias
 g2o2_polar_sfc_msg_type_list=IABP
 g2o2_polar_sfc_gather_by_list=VALID
 g2o2_polar_sfc_fcyc_list=00

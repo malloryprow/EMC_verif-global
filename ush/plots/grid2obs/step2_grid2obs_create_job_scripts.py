@@ -354,9 +354,15 @@ for pres_levs_job in list(make_plots_jobs_dict['grid2obs_upper_air'].keys()):
             'time_series'
         ]
 # conus_sfc
-sfc_stats = os.environ["g2o2_conus_sfc_stats_list"].split(' ')
-if "fbar_obar" in sfc_stats:
-    sfc_stats.remove("fbar_obar")
+sfc_stats_partial_sum = []
+sfc_stats_ctc = []
+for s in os.environ["g2o2_conus_sfc_stats_list"].split(' '):
+    if s in ['fbias', 'csi']:
+        sfc_stats_ctc.append(s)
+    else:
+        sfc_stats_partial_sum.append(s)
+if "fbar_obar" in sfc_stats_partial_sum:
+    sfc_stats_partial_sum.remove("fbar_obar")
 for sfc_job in list(make_plots_jobs_dict['grid2obs_conus_sfc'].keys()):
     del make_plots_jobs_dict['grid2obs_conus_sfc'][sfc_job]['line_types']
     if sfc_job == 'UGRD_VGRD10m':
@@ -366,7 +372,7 @@ for sfc_job in list(make_plots_jobs_dict['grid2obs_conus_sfc'].keys()):
     if 'Thresh' not in sfc_job:
         make_plots_jobs_dict['grid2obs_conus_sfc'][sfc_job]['line_type_stats'] = [
             f"{sfc_job_line_type}/{s.upper()}" \
-            for s in sfc_stats
+            for s in sfc_stats_partial_sum
         ]
         make_plots_jobs_dict['grid2obs_conus_sfc'][sfc_job]['plots'] = [
             'time_series','lead_average'
@@ -384,7 +390,8 @@ for sfc_job in list(make_plots_jobs_dict['grid2obs_conus_sfc'].keys()):
             ]
     else:
         make_plots_jobs_dict['grid2obs_conus_sfc'][sfc_job]['line_type_stats'] = [
-            'CTC/FBIAS', 'CTC/CSI'
+            f"CTC/{s.upper()}" \
+            for s in sfc_stats_ctc
         ]
         make_plots_jobs_dict['grid2obs_conus_sfc'][sfc_job]['plots'] = [
             'time_series','lead_average'
