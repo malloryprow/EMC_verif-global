@@ -271,6 +271,49 @@ function changeVariable(id){
 	preload(imageObj);
 	showImage();
 	document.getElementById("variable").blur();
+
+	var selected_var_name = document.getElementById("variable").value;
+
+	//Levels (Thresholds)
+	if ( (selected_var_name == "vis_z0") || ( selected_var_name == "ceiling_l0" ) ){
+  	    var selected_level = document.getElementById("level").value;
+            var element = document.getElementById("level");
+            for(i = element.options.length - 1 ; i >= 0 ; i--){element.remove(i);}
+	    if ( selected_var_name == "vis_z0" ){
+                    var_levels = vis_levels;
+                    var_levels_name = vis_levels_names;
+            }
+            else if ( selected_var_name == "ceiling_l0" ){
+                    var_levels = ceil_levels;
+                    var_levels_name = ceil_levels_names;
+            }
+	    levels = [];
+	    for(i=0; i<var_levels.length; i++){
+                levels.push({
+                   displayName: var_levels_name[i],
+                   name: var_levels[i],
+                })
+	    }
+	    for(i=0; i<levels.length; i++){
+            var option = document.createElement("option");
+            option.text = levels[i].displayName;
+            option.value = levels[i].name;
+            element.add(option);
+            }
+            var levels_values= [];
+            for(i=0; i<element.options.length; i++){
+                   levels_values.push(element.options[i].value);
+            }
+            if(levels_values.indexOf(selected_level) != -1){
+                   var idx = levels_values.indexOf(selected_level);
+                   element.options[idx].selected = true;
+                   element.onchange();
+            }
+            else{
+                   element.options[0].selected = true;
+                   element.onchange();
+            }
+	}
 }
 
 //Change the plot type from dropdown menu
@@ -281,6 +324,7 @@ function changeType(id){
         document.getElementById("type").blur();
 
 	var selected_type = document.getElementById("type").value;
+	var selected_var_name = document.getElementById("variable").value;
 
         //Seasons (Forecast Hours)
         var selected_season = document.getElementById("season").value;
@@ -332,8 +376,18 @@ function changeType(id){
         var element = document.getElementById("level");
 	for(i = element.options.length - 1 ; i >= 0 ; i--){element.remove(i);}
 	if( (selected_type=="timeseries") || (selected_type=="fhrmean") ){
-                type_levels = non_vertprof_levels;
-		type_levels_name = non_vertprof_levels_name;
+		if ( selected_var_name == "vis_z0" ){
+		    type_levels = vis_levels;
+		    type_levels_name = vis_levels_names;
+		}
+		else if ( selected_var_name == "ceiling_l0" ){
+		    type_levels = ceil_levels;
+                    type_levels_name = ceil_levels_names;
+		}
+		else{
+                    type_levels = non_vertprof_levels;
+		    type_levels_name = non_vertprof_levels_name;
+		}
         }
         else if( (selected_type=="vertprof") || (selected_type=="vertprof_fhrmean") ){
                 type_levels = vertprof_levels;
